@@ -2,7 +2,8 @@
     "description": "Adds blur to GNOME Shell: the top panel, the dash and overview, menus and notifications, the lock screen, and the windows of your applications. Every blur is made of effects you can tune, from a simple blur to Liquid Glass.\n\nPlease report bugs on GitHub instead of in the reviews, as reviews aren't checked for bug reports.",
     "name": "Blur my Shell",
     "shell-version": [
-        "50"
+        "50",
+        "51"
     ],
     "url": "https://github.com/eturkes/blur-my-shell",
     "uuid": "blur-my-shell@eturkes.com",
@@ -20,5 +21,5 @@
         "kofi": "aunetx"
     },
     "version": 78,
-    "version-name": "78-personal.5"
+    "version-name": "78-personal.6"
 }

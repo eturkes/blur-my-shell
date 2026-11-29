@@ -59,17 +59,19 @@ The wallpaper in the screenshots is [Red highlands](https://unsplash.com/photos/
 
 ## Installing
 
-Install it from [extensions.gnome.org](https://extensions.gnome.org/extension/3193/blur-my-shell/). Blur my Shell supports GNOME Shell 46 to 51.
+The [upstream release on extensions.gnome.org](https://extensions.gnome.org/extension/3193/blur-my-shell/) supports GNOME Shell 46 to 51. This fork targets GNOME Shell 50 and 51.
 
 The version on extensions.gnome.org is often a few fixes behind GitHub. To try the latest one, you need `git`, `make`, `gettext` and `glib-compile-resources` (in `glib2-devel` on Fedora and `libglib2.0-dev-bin` on Debian and Ubuntu):
 
 ```sh
-git clone https://github.com/aunetx/blur-my-shell
+git clone https://github.com/eturkes/blur-my-shell
 cd blur-my-shell
-make install
+make user-install
 ```
 
-Then log out and back in. To update it later, run `git pull && make install` in the same folder. A version installed this way isn't updated by extensions.gnome.org; to go back to the released one, install it from there again.
+Then log out and back in. This fork installs under its own extension ID, `blur-my-shell@eturkes.com`. See [the migration instructions](PERSONAL.md#one-time-migration) before switching from the extensions.gnome.org release. To update the fork later, run `git pull && make user-install` in the same folder. `make install` is also an alias for `make user-install`.
+
+To install the fork for every user instead, run `make && sudo make install-system`. It goes to `/usr/local` by default, which `PREFIX` changes, and packages can stage it in another root with `DESTDIR`.
 
 If you installed the rounded-blur library for an older version, it isn't needed anymore: see [how to remove it](docs/rounded-blur-removal.md).
 
