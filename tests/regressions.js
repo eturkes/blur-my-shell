@@ -124,15 +124,17 @@ function panelFixture(light, count) {
     deps.is_extension_active = loadClass('src/conveniences/extensions.js', 'is_extension_active', {Main});
     const PanelDiscovery = loadClass('src/components/panel/panel_discovery.js', 'PanelDiscovery', deps);
     const styles = loadClass('src/components/panel/panel_style.js',
-        '{update_light_text, set_panel_style_class, overview_aware_style, panel_corners_follow_proximity}', {
+        '{update_light_text, set_panel_style_class, overview_aware_style, panel_corners_follow_proximity, set_overview_transition}', {
             getRoundedCorners: () => ({}), get_component_style: value => value,
         });
     const backgrounds = loadClass('src/components/panel/panel_background.js',
         '{fade_panel_background, reset_panel_background_fade}', {
             ANIMATION_TIME: 0, Clutter: {AnimationMode: {EASE_OUT_QUAD: 0}},
         });
+    const overview = loadClass('src/components/panel/overview_background.js',
+        '{DynamicPanelOverview, in_app_grid}', {...deps, blurs_on_proximity: () => false});
     const PanelBlur = loadClass('src/components/panel/index.js', 'PanelBlur', {
-        ...deps, ...styles, ...backgrounds, PanelDiscovery, connect_system_style_changes() {},
+        ...deps, ...styles, ...backgrounds, ...overview, PanelDiscovery, connect_system_style_changes() {},
     });
     const connections = new Connections();
     const settings = {
@@ -140,12 +142,12 @@ function panelFixture(light, count) {
             OVERRIDE_BACKGROUND: false, OVERRIDE_BACKGROUND_DYNAMICALLY: false},
         dash_to_panel: {BLUR_ORIGINAL_PANEL: true}, hidetopbar: {COMPATIBILITY: false},
     };
-    const component = new PanelBlur(connections, settings, {});
+    const component = new PanelBlur(connections, settings, {}, {enabled: false});
     // Replace GPU allocation only; discovery, visibility, styles, and cleanup stay real.
     component.blur_panel = panel => {
         component.actors_list.push({
             widgets: {panel, panel_box: Main.uiGroup, background: new Actor(), background_group: new Actor()},
-            signal_records: [], pipeline: {destroy() {}, set_straight_corners() {}}, bg_manager: {destroy() {}},
+            signal_records: [], pipeline: {destroy() {}, set_straight_corners() {}, set_content_opacity() {}}, bg_manager: {destroy() {}},
         });
         component.update_visibility();
     };
