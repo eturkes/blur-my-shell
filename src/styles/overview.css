@@ -9,6 +9,9 @@
     background-color: transparent !important;
 }
 
+#overviewGroup .bms-hide-workspace-shadow .workspace-background {
+    box-shadow: none !important;
+}
 
 /*
 * `.overview-components-transparent`
