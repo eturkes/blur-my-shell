@@ -104,7 +104,13 @@ function panelFixture(light, count) {
     const Main = {
         panel: new Actor(), uiGroup: new Actor(), extensionManager: {extensions: new Map(), lookup(uuid) { return this.extensions.get(uuid); }},
         layoutManager: {}, sessionMode: {hasWindows: false},
-        overview: {visible: false},
+        overview: {visible: false, _overview: {controls: {
+            _stateAdjustment: {value: 0, getStateTransitionParams() {
+                return {currentState: 0, initialState: 0, finalState: 0};
+            }},
+            _appDisplay: {visible: false},
+            _workspacesDisplay: {_workspacesViews: []},
+        }}},
     };
     const panels = Array.from({length: count}, (_, i) => i === 0 ? Main.panel : new Actor());
     for (const panel of panels) {
@@ -132,7 +138,8 @@ function panelFixture(light, count) {
             ANIMATION_TIME: 0, Clutter: {AnimationMode: {EASE_OUT_QUAD: 0}},
         });
     const overview = loadClass('src/components/panel/overview_background.js',
-        '{DynamicPanelOverview, in_app_grid}', {...deps, blurs_on_proximity: () => false});
+        '{DynamicPanelOverview, in_app_grid}', {...deps, blurs_on_proximity: () => false,
+            ControlsState: {HIDDEN: 0, WINDOW_PICKER: 1}});
     const PanelBlur = loadClass('src/components/panel/index.js', 'PanelBlur', {
         ...deps, ...styles, ...backgrounds, ...overview, PanelDiscovery, connect_system_style_changes() {},
     });
@@ -140,7 +147,7 @@ function panelFixture(light, count) {
     const settings = {
         panel: {FORCE_LIGHT_TEXT: light, BLUR: true, UNBLUR_IN_OVERVIEW: false,
             OVERRIDE_BACKGROUND: false, OVERRIDE_BACKGROUND_DYNAMICALLY: false},
-        dash_to_panel: {BLUR_ORIGINAL_PANEL: true}, hidetopbar: {COMPATIBILITY: false},
+        dash_to_panel: {BLUR_ORIGINAL_PANEL: true}, hidetopbar: {COMPATIBILITY: false}, settings: {},
     };
     const component = new PanelBlur(connections, settings, {}, {enabled: false});
     // Replace GPU allocation only; discovery, visibility, styles, and cleanup stay real.
