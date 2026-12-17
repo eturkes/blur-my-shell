@@ -158,7 +158,6 @@
     background-color: transparent !important;
 }
 
-
 /*
 * `.overview-components-light`
 */
@@ -787,6 +786,7 @@
 .overview-components-light #searchResults .search-provider-icon:focus {
     background-color: rgba(0, 0, 0, 0.13) !important;
 }
+
 
 /* Folder drag previews are temporarily added directly to Main.uiGroup. */
 .overview-components-transparent > .overview-tile.app-folder {

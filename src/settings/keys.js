@@ -1,5 +1,21 @@
 import { Type } from './settings.js';
 
+export const POPUP_CORNER_RADIUS_KEYS = [
+    'menu-corner-radius',
+    'candidate-corner-radius',
+    'quick-settings-corner-radius',
+    'screenshot-corner-radius',
+    'submenu-corner-radius',
+    'calendar-corner-radius',
+    'notification-corner-radius',
+    'osd-corner-radius',
+    'osd-window-corner-radius',
+    'resize-popup-corner-radius',
+    'dialog-corner-radius',
+    'osk-corner-radius',
+    'corner-radius',
+];
+
 // This lists the preferences keys
 export const KEYS = [
     {
@@ -16,6 +32,7 @@ export const KEYS = [
             { type: Type.B, name: "pipeline-auto-mode" },
             { type: Type.S, name: "pipeline-light" },
             { type: Type.S, name: "pipeline-dark" },
+            { type: Type.B, name: "override-overview-component-style" },
             { type: Type.I, name: "style-components" },
             { type: Type.I, name: "workspace-corner-radius" },
         ]
@@ -27,6 +44,7 @@ export const KEYS = [
             { type: Type.B, name: "pipeline-auto-mode" },
             { type: Type.S, name: "pipeline-light" },
             { type: Type.S, name: "pipeline-dark" },
+            { type: Type.B, name: "override-background" },
             { type: Type.I, name: "style-dialogs" },
             { type: Type.B, name: "blur-behind-folders" },
             { type: Type.S, name: "pipeline-backdrop" },
@@ -47,7 +65,7 @@ export const KEYS = [
             { type: Type.B, name: "force-light-text" },
             { type: Type.B, name: "match-theme-in-overview" },
             { type: Type.B, name: "override-background" },
-            { type: Type.I, name: "style-panel" },
+            { type: Type.B, name: "contrast-panel" },
             { type: Type.B, name: "override-background-dynamically" },
             { type: Type.I, name: "override-background-dynamically-mode" },
             { type: Type.B, name: "gradient-panel" },
@@ -133,20 +151,9 @@ export const KEYS = [
             { type: Type.B, name: "pipeline-auto-mode" },
             { type: Type.S, name: "pipeline-light" },
             { type: Type.S, name: "pipeline-dark" },
-            { type: Type.I, name: "corner-radius" },
+            { type: Type.B, name: "override-corner-radii" },
             { type: Type.I, name: "rounded-corners" },
-            { type: Type.I, name: "menu-corner-radius" },
-            { type: Type.I, name: "candidate-corner-radius" },
-            { type: Type.I, name: "quick-settings-corner-radius" },
-            { type: Type.I, name: "screenshot-corner-radius" },
-            { type: Type.I, name: "submenu-corner-radius" },
-            { type: Type.I, name: "calendar-corner-radius" },
-            { type: Type.I, name: "notification-corner-radius" },
-            { type: Type.I, name: "osd-corner-radius" },
-            { type: Type.I, name: "osd-window-corner-radius" },
-            { type: Type.I, name: "resize-popup-corner-radius" },
-            { type: Type.I, name: "dialog-corner-radius" },
-            { type: Type.I, name: "osk-corner-radius" },
+            ...POPUP_CORNER_RADIUS_KEYS.map(name => ({ type: Type.I, name })),
             { type: Type.B, name: "override-background" },
             { type: Type.B, name: "preserve-shell-theme" },
             { type: Type.I, name: "style-popup" },
@@ -194,6 +201,7 @@ export const DEPRECATED_KEYS = [
             { type: Type.B, name: "customize" },
             { type: Type.I, name: "sigma" },
             { type: Type.D, name: "brightness" },
+            { type: Type.I, name: "style-panel" },
         ]
     },
     {

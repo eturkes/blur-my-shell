@@ -18,7 +18,6 @@ SOURCE_DIRS = $(filter-out styles,$(patsubst src/%/,%,$(wildcard src/*/)))
 STYLESHEETS = src/styles/panel.css \
 	src/styles/dash.css \
 	src/styles/popup/base.css \
-	src/styles/popup/transparent.css \
 	src/styles/popup/light.css \
 	src/styles/popup/dark.css \
 	src/styles/popup/menu-items.css \
