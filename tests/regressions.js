@@ -130,7 +130,7 @@ function panelFixture(light, count) {
     deps.is_extension_active = loadClass('src/conveniences/extensions.js', 'is_extension_active', {Main});
     const PanelDiscovery = loadClass('src/components/panel/panel_discovery.js', 'PanelDiscovery', deps);
     const styles = loadClass('src/components/panel/panel_style.js',
-        '{update_light_text, set_panel_style_class, overview_aware_style, panel_corners_follow_proximity, set_overview_transition}', {
+        '{update_light_text, set_panel_style_class, overview_aware_style, panel_corners_follow_proximity, set_overview_transition, proximity_mode, ProximityMode, unblurred_away_from_windows, hides_blur, unblurred_style}', {
             getRoundedCorners: () => ({}), get_component_style: value => value,
         });
     const backgrounds = loadClass('src/components/panel/panel_background.js',
@@ -138,7 +138,7 @@ function panelFixture(light, count) {
             ANIMATION_TIME: 0, Clutter: {AnimationMode: {EASE_OUT_QUAD: 0}},
         });
     const overview = loadClass('src/components/panel/overview_background.js',
-        '{DynamicPanelOverview, in_app_grid}', {...deps, blurs_on_proximity: () => false,
+        '{DynamicPanelOverview, in_app_grid}', {...deps, hides_blur: styles.hides_blur,
             ControlsState: {HIDDEN: 0, WINDOW_PICKER: 1}});
     const PanelBlur = loadClass('src/components/panel/index.js', 'PanelBlur', {
         ...deps, ...styles, ...backgrounds, ...overview, PanelDiscovery, connect_system_style_changes() {},

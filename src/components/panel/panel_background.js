@@ -42,6 +42,10 @@ export function create_panel_background(panel_box, monitor, settings, effects_ma
         );
     }
 
+    // Clutter doesn't invalidate the group's cached paint volume when the background is mapped
+    // or unmapped, which leaves the blur culled while it is shown
+    background.connect('notify::mapped', () => background_group.invalidate_paint_volume());
+
     panel_box.insert_child_at_index(background_group, 0);
     return { background, background_group, bg_manager, pipeline, static_blur };
 }
@@ -49,7 +53,7 @@ export function create_panel_background(panel_box, monitor, settings, effects_ma
 /// Moves the blur under the panel, returning false if the panel isn't allocated yet.
 export function place_panel_background(actors) {
     const geometry_actor = actors.widgets.panel;
-    const { panel_box, wrapper, background } = actors.widgets;
+    const { panel_box, wrapper, background, background_group } = actors.widgets;
 
     // complete pending layout before reading geometry
     panel_box.get_allocation_box();
@@ -98,6 +102,7 @@ export function place_panel_background(actors) {
         background.height = geometry_height;
     }
 
+    background_group.invalidate_paint_volume();
     return true;
 }
 
