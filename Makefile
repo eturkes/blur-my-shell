@@ -40,7 +40,8 @@ pack: clean
 	$(GLIB_COMPILE_SCHEMAS) --strict build/source/schemas
 	$(GLIB_COMPILE_RESOURCES) --sourcedir=resources --target=build/source/resources.gresource $(GRESOURCE)
 # St does not give CSS @imports the priority of the extension stylesheet.
-	awk '{ print }' $(STYLESHEETS) > build/source/stylesheet.css
+	awk 'BEGIN { for (r = 0; r <= 150; r++) printf ".bms-panel-radius-%d { border-radius: %dpx !important; }\n", r, r } \
+		{ print }' $(STYLESHEETS) > build/source/stylesheet.css
 	for catalog in po/*.po; do \
 		language=$$(basename "$$catalog" .po); \
 		mkdir -p "build/source/locale/$$language/LC_MESSAGES" || exit; \
